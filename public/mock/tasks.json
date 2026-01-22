@@ -1,0 +1,5 @@
+[
+  { "id": "t1", "title": "Repeat Vue Router basics", "done": false },
+  { "id": "t2", "title": "Make a Pinia store", "done": true },
+  { "id": "t3", "title": "Finish SPA phase 1 requirements", "done": false }
+]
