@@ -9,7 +9,7 @@
       </div>
 
       <nav class="menu">
-        <RouterLink to="/" class="mItem" active-class="mActive" exact-active-class="mActive">
+        <RouterLink to="/summary" class="mItem" active-class="mActive" exact-active-class="mActive">
           <span class="mDot"></span>
           <span>Summary</span>
         </RouterLink>
