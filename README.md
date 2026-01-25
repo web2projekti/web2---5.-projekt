@@ -1,64 +1,36 @@
-POKRETANJE PROJEKTA
+URL app na Renderu: https://web2-5-projekt.onrender.com
 
-1) Instalacija paketa:
-   npm install
+interpolation / one-way binding — Da, src/views/GroceriesView.vue (stat kartice i prikazi podataka u templateu: Total/Bought/Remaining + progress prikaz)
 
-2) Pokretanje u development modu:
-   npm run dev
+two-way binding — Da, src/views/GroceriesView.vue (v-model na search, category, showOnlyRemaining)
 
-3) Otvoriti u pregledniku:
-   http://localhost:5173
+methods — Da, src/views/GroceriesView.vue (methods: addItem, toggle, remove, clearFilters)
 
-Preporučena verzija Node.js: 22 LTS (ili 20.19+)
-(Napomena: komande pokretati u root folderu projekta gdje je package.json)
+computed properties — Da, src/views/GroceriesView.vue (computed: store, filteredItems, progress)
+
+barem jedan scoped style — Da, src/App.vue (<style scoped>), također src/views/GroceriesView.vue (<style scoped>)
+
+lifecycle hook — Da, src/views/GroceriesView.vue (mounted() → poziva fetchGroceries())
+
+routing (više stranica) — Da, src/router/index.js (rute: /, /groceries, /groceries/:id, catchAll)
+
+bookmarkable linkovi (radi moj-web.com/stranica) — Da, src/router/index.js (createWebHistory), + Render Redirect/Rewrites:
+
+dinamičko usmjeravanje + 404 ("catch all") — Da, src/router/index.js (/groceries/:id + /:catchAll(.*)), src/views/NotFoundView.vue
+
+(barem) dvije komponente — Da, src/views/GroceriesView.vue (koristi GroceryForm i GroceryItem)
+
+komponenta bez stanja (props) — Da, src/components/GroceryItem.vue (prima props: item i samo prikazuje podatke)
+
+komponenta sa stanjem — Da, src/views/GroceriesView.vue (data(): search, category, showOnlyRemaining)
+
+emit event iz komponente — Da, src/components/GroceryForm.vue (emit add), src/components/GroceryItem.vue (emit toggle, remove)
+
+store (Pinia) — Da, src/stores/groceries.js (Pinia store), koristi se u src/views/GroceriesView.vue (useGroceriesStore())
+
+asinkroni dohvat podataka — Da, src/stores/groceries.js (fetchGroceries async), poziva se u src/views/GroceriesView.vue (mounted())
+
+lazy loading — Da, src/router/index.js (rute koriste () => import(...))
 
 
-VUE3 SPA projekt - prva faza
 
-1) interpolation/one-way binding - Da
-   - src/views/DashboardView.vue ({{ title }}, {{ total }}, {{ done }}, {{ progress }})
-   - src/views/TasksView.vue ({{ store.completedCount }}, {{ store.remainingCount }})
-
-2) two-way binding (v-model) - Da
-   - src/components/TaskForm.vue (v-model="title")
-   - src/views/TasksView.vue (v-model="search", v-model="showOnlyOpen")
-
-3) methods - Da
-   - src/views/TasksView.vue (addTask, toggleTask, removeTask)
-   - src/components/TaskForm.vue (submit)
-   - src/views/TaskDetailsView.vue (toggle, remove)
-
-4) computed properties - Da
-   - src/views/DashboardView.vue (total, done, progress)
-   - src/views/TasksView.vue (filteredTasks)
-   - src/views/TaskDetailsView.vue (taskId, task)
-
-5) scoped style - Da
-   - src/components/TaskItem.vue (<style scoped>)
-   - src/components/TaskForm.vue (<style scoped>)
-   - src/views/AboutView.vue / NotFoundView.vue
-
-6) lifecycle hook - Da (mounted)
-   - src/views/DashboardView.vue (mounted -> fetchTasks)
-   - src/views/TasksView.vue (mounted -> fetchTasks)
-   - src/views/TaskDetailsView.vue (mounted -> fetchTasks kad se otvara direktno)
-
-7) routing (više stranica) + bookmarkable + 404 - Da
-   - src/router/index.js
-     /, /tasks, /tasks/:id, /about
-     catch-all 404: /:catchAll(.*) -> NotFoundView
-
-8) komponente - Da (barem dvije)
-   - Stateless + props: src/components/TaskItem.vue (prima prop task)
-   - Stateful: src/components/TaskForm.vue (lokalno stanje + v-model)
-
-9) emit event - Da
-   - src/components/TaskItem.vue emits: toggle, remove
-   - src/components/TaskForm.vue emits: add
-
-10) store (Pinia) - Da
-   - src/stores/tasks.js (state, getters, actions)
-
-11) asinkroni dohvat podataka - Da
-   - public/mock/tasks.json (mock backend)
-   - src/stores/tasks.js (fetchTasks() -> fetch("/mock/tasks.json"))
