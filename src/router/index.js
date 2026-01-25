@@ -1,10 +1,30 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 const routes = [
-  { path: "/", name: "dashboard", component: () => import("../views/DashboardView.vue") },
-  { path: "/groceries", name: "groceries", component: () => import("../views/GroceriesView.vue") },
-  { path: "/groceries/:id", name: "groceryDetails", component: () => import("../views/GroceryDetailsView.vue") },
-  { path: "/:catchAll(.*)", name: "notFound", component: () => import("../views/NotFoundView.vue") },
+  { path: "/", redirect: "/summary" },
+
+  {
+    path: "/summary",
+    name: "summary",
+    component: () => import("../views/summary.vue"),
+  },
+  {
+    path: "/groceries",
+    name: "groceries",
+    component: () => import("../views/groceries.vue"),
+  },
+  {
+    path: "/groceries/:id",
+    name: "grocerySpecs",
+    component: () => import("../views/groceryspecs.vue"),
+    props: true,
+  },
+
+  {
+    path: "/:catchAll(.*)",
+    name: "notFound",
+    component: () => import("../views/404.vue"),
+  },
 ];
 
 export default createRouter({
