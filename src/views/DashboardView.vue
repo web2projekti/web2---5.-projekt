@@ -1,38 +1,39 @@
 <template>
-  <section>
+  <section class="card">
     <h1>{{ title }}</h1>
-    <p>Welcome! You have {{ total }} tasks, {{ done }} done.</p>
+    <p>You have {{ total }} items, {{ bought }} bought.</p>
     <p>Progress: {{ progress }}%</p>
   </section>
 </template>
 
 <script>
-import { useTasksStore } from "../stores/tasks";
+import { useGroceriesStore } from "../stores/groceries";
 
 export default {
   data() {
-    return { title: "Study Planner Dashboard" };
+    return { title: "Grocery Dashboard" };
   },
   computed: {
     store() {
-      return useTasksStore();
+      return useGroceriesStore();
     },
     total() {
-      return this.store.tasks.length;
+      return this.store.items.length;
     },
-    done() {
-      return this.store.completedCount;
+    bought() {
+      return this.store.boughtCount;
     },
     progress() {
       if (this.total === 0) return 0;
-      return Math.round((this.done / this.total) * 100);
+      return Math.round((this.bought / this.total) * 100);
     },
   },
   mounted() {
-    // Ako već imamo tasks učitane, ne mora ponovno
-    if (this.store.tasks.length === 0) {
-      this.store.fetchTasks();
-    }
+    if (this.store.items.length === 0) this.store.fetchGroceries();
   },
 };
 </script>
+
+<style scoped>
+.card { border: 1px solid #ddd; border-radius: 14px; padding: 14px; background: white; }
+</style>

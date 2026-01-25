@@ -1,0 +1,6 @@
+[
+  { "id": "g1", "name": "Milk", "qty": 1, "unit": "L", "category": "Dairy", "bought": false },
+  { "id": "g2", "name": "Eggs", "qty": 10, "unit": "pcs", "category": "Dairy", "bought": true },
+  { "id": "g3", "name": "Rice", "qty": 1, "unit": "kg", "category": "Pantry", "bought": false },
+  { "id": "g4", "name": "Apples", "qty": 6, "unit": "pcs", "category": "Fruit & Veg", "bought": false }
+]
